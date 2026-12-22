@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'screens/admin_screen.dart';
 
 import 'firebase_options.dart';
 import 'screens/splash_screen.dart';
@@ -19,9 +20,14 @@ Future<void> main() async {
     /// 🔥 АНОНИМНАЯ АВТОРИЗАЦИЯ
     final auth = FirebaseAuth.instance;
 
-    if (auth.currentUser == null) {
-      
-    }
+if (auth.currentUser == null) {
+
+  await auth.signInAnonymously();
+
+}
+
+print('UID: ${auth.currentUser?.uid}');
+
   } catch (e) {
     debugPrint("🔥 Firebase init error: $e");
   }

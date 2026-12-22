@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth_service.dart';
 import 'favorites_screen.dart';
+import 'admin_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -13,6 +14,7 @@ class ProfileScreen extends StatelessWidget {
         stream: FirebaseAuth.instance.authStateChanges(),
         builder: (context, snapshot) {
           final user = snapshot.data;
+          const isAdmin = false;
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(20),
@@ -107,6 +109,24 @@ class ProfileScreen extends StatelessWidget {
                   'Настройки',
                   onTap: () {},
                 ),
+                if (isAdmin)
+
+  _profileItem(
+    context,
+    Icons.admin_panel_settings,
+    'Админ панель',
+
+    onTap: () {
+
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => const AdminScreen(),
+        ),
+      );
+
+    },
+  ),
               ],
             ),
           );

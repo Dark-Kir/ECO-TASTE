@@ -7,11 +7,12 @@ class FirestoreService {
   /// 🔥 Все места
   static Stream<List<Place>> getAllPlaces() {
     return _db.collection('places').snapshots().map((snapshot) {
-      return snapshot.docs.map((doc) {
-        final data = doc.data();
 
-        /// 🔥 ВАЖНО: используем fromMap
-        return Place.fromMap(doc.id, data);
+      return snapshot.docs.map((doc) {
+
+        /// ✅ FIREBASE → MODEL
+        return Place.fromFirestore(doc);
+
       }).toList();
     });
   }
@@ -23,11 +24,12 @@ class FirestoreService {
         .where('category', isEqualTo: category)
         .snapshots()
         .map((snapshot) {
-      return snapshot.docs.map((doc) {
-        final data = doc.data();
 
-        /// 🔥 ВАЖНО: используем fromMap
-        return Place.fromMap(doc.id, data);
+      return snapshot.docs.map((doc) {
+
+        /// ✅ FIREBASE → MODEL
+        return Place.fromFirestore(doc);
+
       }).toList();
     });
   }

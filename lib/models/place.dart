@@ -12,24 +12,58 @@ class EcoRating {
     required this.noPlastic,
   });
 
-  factory EcoRating.fromMap(Map<String, dynamic> map) {
+  /// 🌿 FIREBASE → ECO MODEL
+  factory EcoRating.fromMap(dynamic map) {
 
-  int parse(dynamic value) {
-    if (value == null) return 0;
+    print('ECO MODEL RAW = $map');
 
-    if (value is int) return value;
+    if (map == null) {
+      return const EcoRating(
+        cleanliness: 0,
+        localProducts: 0,
+        noPlastic: 0,
+      );
+    }
 
-    if (value is double) return value.toInt();
+    final eco = Map<String, dynamic>.from(map);
 
-    return int.tryParse(value.toString()) ?? 0;
+    int parse(dynamic value) {
+
+      print('PARSING VALUE = $value');
+
+      if (value == null) return 0;
+
+      if (value is int) return value;
+
+      if (value is double) return value.toInt();
+
+      if (value is num) return value.toInt();
+
+      return int.tryParse(value.toString()) ?? 0;
+    }
+
+    final normalized = <String, dynamic>{};
+
+eco.forEach((key, value) {
+  normalized[key.toString().trim()] = value;
+});
+
+print('NORMALIZED MAP = $normalized');
+
+final clean = parse(normalized['cleanliness']);
+final local = parse(normalized['localProducts']);
+final plastic = parse(normalized['noPlastic']);
+
+    print('FINAL CLEAN = $clean');
+    print('FINAL LOCAL = $local');
+    print('FINAL PLASTIC = $plastic');
+
+    return EcoRating(
+      cleanliness: clean,
+      localProducts: local,
+      noPlastic: plastic,
+    );
   }
-
-  return EcoRating(
-    cleanliness: parse(map['cleanliness']),
-    localProducts: parse(map['localProducts']),
-    noPlastic: parse(map['noPlastic']),
-  );
-} 
 
   double get score {
     return (cleanliness + localProducts + noPlastic) / 3;
@@ -81,8 +115,8 @@ class Place {
   });
 
   factory Place.fromMap(String id, Map<String, dynamic> map) {
-    print('INSTAGRAM RAW: ${map['instagramUrl']}');
-    print('MAP RAW: ${map['mapUrl']}');
+
+    print('FULL PLACE MAP = $map');
 
     final instagram = _cleanUrl(map['instagramUrl']);
     final mapUrl = _cleanUrl(map['mapUrl']);
@@ -90,12 +124,7 @@ class Place {
     print('INSTAGRAM CLEAN: $instagram');
     print('MAP CLEAN: $mapUrl');
 
-    /// 🔥 ВАЖНЫЙ FIX ЗДЕСЬ
-    final ecoMap = Map<String, dynamic>.from(
-  map['ecoRating'] ?? {},
-);
-
-print('ECO MAP FROM FIREBASE: $ecoMap');
+    print('ECO MAP FROM FIREBASE: ${map['ecoRating']}');
 
     return Place(
       id: id,
@@ -104,7 +133,10 @@ print('ECO MAP FROM FIREBASE: $ecoMap');
       subcategory: (map['subcategory'] ?? '').toString(),
       location: (map['location'] ?? '').toString(),
       cuisine: (map['cuisine'] ?? '').toString(),
-      rating: (map['rating'] ?? 0).toDouble(),
+
+      /// 🔥 FIX DOUBLE
+      rating: ((map['rating'] ?? 0) as num).toDouble(),
+
       phone: (map['phone'] ?? '').toString(),
       schedule: (map['schedule'] ?? '').toString(),
       description: (map['description'] ?? '').toString(),
@@ -120,23 +152,25 @@ print('ECO MAP FROM FIREBASE: $ecoMap');
       instagramUrl: instagram,
       mapUrl: mapUrl,
 
-      /// 🌿 FIXED
-      ecoRating: EcoRating.fromMap(ecoMap),
+      /// 🌿 ECO FROM FIREBASE
+      ecoRating: EcoRating.fromMap(
+        map['ecoRating'],
+      ),
     );
   }
 
   factory Place.fromFirestore(DocumentSnapshot doc) {
 
-  final raw = doc.data();
+    final raw = doc.data();
 
-  print('RAW DOC = $raw');
+    print('RAW DOC = $raw');
 
-  final data = Map<String, dynamic>.from(
-    raw as Map,
-  );
+    final data = Map<String, dynamic>.from(
+      raw as Map,
+    );
 
-  return Place.fromMap(doc.id, data);
-}
+    return Place.fromMap(doc.id, data);
+  }
 
   static String? _cleanUrl(dynamic value) {
     if (value == null) return null;
@@ -155,29 +189,39 @@ print('ECO MAP FROM FIREBASE: $ecoMap');
   }
 
   Map<String, dynamic> toMap() {
-    return {
-      'name': name,
-      'category': category,
-      'subcategory': subcategory,
-      'location': location,
-      'cuisine': cuisine,
-      'rating': rating,
-      'phone': phone,
-      'schedule': schedule,
-      'description': description,
-      'extraInfo': extraInfo,
-      'gallery': gallery,
-      'mainImage': mainImage,
-      'logo': logo,
-      'instagramUrl': instagramUrl,
-      'mapUrl': mapUrl,
 
-      /// 🌿 ECO SAVE
-      'ecoRating': {
-        'cleanliness': ecoRating.cleanliness,
-        'localProducts': ecoRating.localProducts,
-        'noPlastic': ecoRating.noPlastic,
-      },
-    };
-  }
+  final ecoScore =
+      ((ecoRating.cleanliness +
+              ecoRating.localProducts +
+              ecoRating.noPlastic) /
+          3);
+
+  return {
+    'name': name,
+    'category': category,
+    'subcategory': subcategory,
+    'location': location,
+    'cuisine': cuisine,
+    'rating': rating,
+    'phone': phone,
+    'schedule': schedule,
+    'description': description,
+    'extraInfo': extraInfo,
+    'gallery': gallery,
+    'mainImage': mainImage,
+    'logo': logo,
+    'instagramUrl': instagramUrl,
+    'mapUrl': mapUrl,
+
+    /// 🌿 ECO SAVE
+    'ecoRating': {
+      'cleanliness': ecoRating.cleanliness,
+      'localProducts': ecoRating.localProducts,
+      'noPlastic': ecoRating.noPlastic,
+    },
+
+    /// 🌿 AUTO ECO SCORE
+    'ecoScore': ecoScore,
+  };
+}
 }

@@ -209,7 +209,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
     }
 
     final score =
-    '${eco.cleanliness}-${eco.localProducts}-${eco.noPlastic}';;
+    eco.score.toStringAsFixed(1);;
 
     return Container(
       margin: const EdgeInsets.only(top: 20),
@@ -366,6 +366,41 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                         _infoRow(Icons.access_time, loc.schedule, place.schedule),
                         const SizedBox(height: 12),
                         _infoRow(Icons.phone, loc.phone, place.phone),
+                        const SizedBox(height: 12),
+
+Container(
+  padding: const EdgeInsets.symmetric(
+    horizontal: 14,
+    vertical: 10,
+  ),
+  decoration: BoxDecoration(
+    color: const Color(0xFFD4B483).withOpacity(0.12),
+    borderRadius: BorderRadius.circular(16),
+    border: Border.all(
+      color: const Color(0xFFD4B483),
+    ),
+  ),
+  child: Row(
+    children: [
+      const Icon(
+        Icons.location_on,
+        color: Color(0xFFD4B483),
+      ),
+
+      const SizedBox(width: 10),
+
+      Expanded(
+        child: Text(
+          place.location,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+    ],
+  ),
+),
 
 const SizedBox(height: 20),
 
