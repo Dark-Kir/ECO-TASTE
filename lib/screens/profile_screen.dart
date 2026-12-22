@@ -15,13 +15,11 @@ class ProfileScreen extends StatelessWidget {
       child: StreamBuilder<User?>(
         stream:
             FirebaseAuth.instance
-                .authStateChanges(),
+                .idTokenChanges(),
 
         builder: (context, snapshot) {
 
           final user = snapshot.data;
-
-          const isAdmin = false;
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(20),
@@ -97,7 +95,7 @@ class ProfileScreen extends StatelessWidget {
 
                 const SizedBox(height: 20),
 
-                if (user == null)
+                if (user == null || user.isAnonymous)
 
                   ElevatedButton(
                     onPressed: () async {
@@ -149,20 +147,29 @@ class ProfileScreen extends StatelessWidget {
                   onTap: () {},
                 ),
 
-                if (isAdmin)
-
-                  _profileItem(
-                    context,
-                    Icons.admin_panel_settings,
-                    'Админ панель',
-
-                    onTap: () {
-                      Navigator.push(
+                if (user != null && !user.isAnonymous)
+                  FutureBuilder<bool>(
+                    key: ValueKey(user.uid),
+                    future: AuthService.hasAdminClaim(user),
+                    builder: (context, access) {
+                      if (access.connectionState != ConnectionState.done ||
+                          access.data != true) {
+                        return const SizedBox.shrink();
+                      }
+                      return _profileItem(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              const AdminScreen(),
-                        ),
+                        Icons.admin_panel_settings,
+                        'Админ панель',
+                        onTap: () async {
+                          final allowed = await AuthService.hasAdminClaim(user);
+                          if (!context.mounted || !allowed) return;
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const AdminScreen(),
+                            ),
+                          );
+                        },
                       );
                     },
                   ),

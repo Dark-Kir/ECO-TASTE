@@ -5,40 +5,34 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'firebase_options.dart';
 
-import 'screens/admin_screen.dart';
 import 'screens/splash_screen.dart';
 
 import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
 
-  WidgetsFlutterBinding
-      .ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
 
   try {
-
     await Firebase.initializeApp(
-      options:
-          DefaultFirebaseOptions
-              .currentPlatform,
+      options: DefaultFirebaseOptions.currentPlatform,
     );
+  } catch (_) {
+    runApp(const MaterialApp(
+      home: Scaffold(
+        body: Center(child: Text('Не удалось подключиться к сервису.')),
+      ),
+    ));
+    return;
+  }
 
-    final auth =
-        FirebaseAuth.instance;
-
-    if (auth.currentUser == null) {
+  final auth = FirebaseAuth.instance;
+  if (auth.currentUser == null) {
+    try {
       await auth.signInAnonymously();
+    } on FirebaseAuthException {
+      // The profile still allows interactive sign-in.
     }
-
-    print(
-      'UID: ${auth.currentUser?.uid}',
-    );
-
-  } catch (e) {
-
-    debugPrint(
-      'Firebase init error: $e',
-    );
   }
 
   runApp(

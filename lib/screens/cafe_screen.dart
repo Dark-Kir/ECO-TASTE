@@ -23,8 +23,8 @@ class CafeScreen extends StatelessWidget {
           }
 
           if (snapshot.hasError) {
-            return Center(
-              child: Text('Ошибка: ${snapshot.error}'),
+            return const Center(
+              child: Text('Не удалось загрузить данные.'),
             );
           }
 

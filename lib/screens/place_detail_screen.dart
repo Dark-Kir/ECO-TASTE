@@ -142,7 +142,7 @@ class _PlaceDetailScreenState
           user.uid,
 
       'userName':
-          user.email ?? 'User',
+          'Пользователь',
 
       'createdAt':
           FieldValue.serverTimestamp(),
@@ -303,14 +303,6 @@ class _PlaceDetailScreenState
   Widget _ecoRatingBlock(Place place) {
 
     final eco = place.ecoRating;
-
-    print(place.ecoRating.cleanliness);
-    print(place.ecoRating.localProducts);
-    print(place.ecoRating.noPlastic);
-
-    print(
-      'ECO SCORE = ${eco.score}',
-    );
 
     Widget stars(int count) {
       return Row(
@@ -1018,10 +1010,8 @@ class _PlaceDetailScreenState
                                     docs[index];
 
                                 return ListTile(
-                                  title: Text(
-                                    data['userName'] ??
-                                        '',
-                                  ),
+                                  // Legacy userName values can contain email addresses.
+                                  title: const Text('Пользователь'),
 
                                   subtitle: Text(
                                     data['text'] ??

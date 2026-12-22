@@ -379,10 +379,11 @@ class _AddPlaceScreenState
         ),
       );
 
-    } catch (e) {
-
-      print(e);
-
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Не удалось сохранить изменения.')),
+      );
     }
   }
 

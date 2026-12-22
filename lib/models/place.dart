@@ -12,7 +12,6 @@ class EcoRating {
   });
 
   factory EcoRating.fromMap(dynamic map) {
-    print('ECO MODEL RAW = $map');
 
     if (map == null) {
       return const EcoRating(
@@ -25,7 +24,6 @@ class EcoRating {
     final eco = Map<String, dynamic>.from(map);
 
     int parse(dynamic value) {
-      print('PARSING VALUE = $value');
 
       if (value == null) return 0;
       if (value is int) return value;
@@ -41,15 +39,9 @@ class EcoRating {
       normalized[key.toString().trim()] = value;
     });
 
-    print('NORMALIZED MAP = $normalized');
-
     final clean = parse(normalized['cleanliness']);
     final local = parse(normalized['localProducts']);
     final plastic = parse(normalized['noPlastic']);
-
-    print('FINAL CLEAN = $clean');
-    print('FINAL LOCAL = $local');
-    print('FINAL PLASTIC = $plastic');
 
     return EcoRating(
       cleanliness: clean,
@@ -107,15 +99,9 @@ class Place {
   });
 
   factory Place.fromMap(String id, Map<String, dynamic> map) {
-    print('FULL PLACE MAP = $map');
 
     final instagram = _cleanUrl(map['instagramUrl']);
     final mapUrl = _cleanUrl(map['mapUrl']);
-
-    print('INSTAGRAM CLEAN: $instagram');
-    print('MAP CLEAN: $mapUrl');
-
-    print('ECO MAP FROM FIREBASE: ${map['ecoRating']}');
 
     return Place(
       id: id,
@@ -142,8 +128,6 @@ class Place {
 
   factory Place.fromFirestore(DocumentSnapshot doc) {
     final raw = doc.data();
-
-    print('RAW DOC = $raw');
 
     final data = Map<String, dynamic>.from(
       raw as Map,

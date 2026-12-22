@@ -31,9 +31,9 @@ class FirebasePlacesScreen extends StatelessWidget {
           }
 
           if (snapshot.hasError) {
-            return Center(
+            return const Center(
               child: Text(
-                'Ошибка: ${snapshot.error}',
+                'Не удалось загрузить данные.',
               ),
             );
           }

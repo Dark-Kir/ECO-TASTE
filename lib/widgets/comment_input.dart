@@ -76,7 +76,7 @@ class _CommentInputState
           user.uid,
 
       'userName':
-          user.email ?? 'User',
+          'Пользователь',
 
       'createdAt':
           FieldValue.serverTimestamp(),

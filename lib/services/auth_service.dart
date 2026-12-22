@@ -25,9 +25,19 @@ class AuthService {
           await _auth.signInWithCredential(credential);
 
       return userCredential.user;
-    } catch (e) {
-      print('Ошибка входа: $e');
+    } catch (_) {
       return null;
+    }
+  }
+
+  // UI visibility only. Enforce administrative writes in Firebase rules.
+  static Future<bool> hasAdminClaim(User user) async {
+    if (user.isAnonymous) return false;
+    try {
+      final token = await user.getIdTokenResult();
+      return currentUser?.uid == user.uid && token.claims?['admin'] == true;
+    } on FirebaseAuthException {
+      return false;
     }
   }
 
