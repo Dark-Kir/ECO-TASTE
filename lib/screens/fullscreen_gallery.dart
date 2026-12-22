@@ -12,18 +12,28 @@ class FullScreenGallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = PageController(initialPage: initialIndex);
+
+    final controller = PageController(
+      initialPage: initialIndex,
+    );
 
     return Scaffold(
       backgroundColor: Colors.black,
+
       appBar: AppBar(
         backgroundColor: Colors.black,
-        iconTheme: const IconThemeData(color: Colors.white),
+
+        iconTheme: const IconThemeData(
+          color: Colors.white,
+        ),
       ),
+
       body: PageView.builder(
         controller: controller,
         itemCount: images.length,
+
         itemBuilder: (context, index) {
+
           return InteractiveViewer(
             child: Center(
               child: Image.network(

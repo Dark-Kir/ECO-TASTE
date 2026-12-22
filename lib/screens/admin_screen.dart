@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import 'add_place_screen.dart';
 import 'add_gastro_place_screen.dart';
 import 'add_event_screen.dart';
@@ -24,68 +25,57 @@ class AdminScreen extends StatelessWidget {
 
       body: Padding(
         padding: const EdgeInsets.all(20),
-
         child: Column(
           children: [
 
-  /// 🍽 РЕСТОРАНЫ
-  GestureDetector(
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AddPlaceScreen(),
+                  ),
+                );
+              },
+              child: adminCard(
+                'Добавить ресторан',
+              ),
+            ),
 
-    onTap: () {
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        const AddGastroPlaceScreen(),
+                  ),
+                );
+              },
+              child: adminCard(
+                'Добавить гастро-точку',
+              ),
+            ),
 
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const AddPlaceScreen(),
-        ),
-      );
+            GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const AddEventScreen(),
+                  ),
+                );
+              },
+              child: adminCard(
+                'Добавить событие',
+              ),
+            ),
 
-    },
+            adminCard('Пользователи'),
 
-    child: adminCard('Добавить ресторан'),
-  ),
+            adminCard('Эко рейтинг'),
 
-  /// 🍔 ГАСТРО-ТОЧКИ
-  GestureDetector(
-
-    onTap: () {
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const AddGastroPlaceScreen(),
-        ),
-      );
-
-    },
-
-    child: adminCard('Добавить гастро-точку'),
-  ),
-
-  /// 🎉 СОБЫТИЯ
-  GestureDetector(
-
-    onTap: () {
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => const AddEventScreen(),
-        ),
-      );
-
-    },
-
-    child: adminCard('Добавить событие'),
-  ),
-
-  /// 👤 ПОЛЬЗОВАТЕЛИ
-  adminCard('Пользователи'),
-
-  /// 🌱 ЭКО РЕЙТИНГ
-  adminCard('Эко рейтинг'),
-
-],
+          ],
         ),
       ),
     );

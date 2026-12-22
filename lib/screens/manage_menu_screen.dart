@@ -30,30 +30,23 @@ class _ManageMenuScreenState
   String selectedCategory = 'Горячее';
 
   final categories = [
-
     'Горячее',
     'Салаты',
     'Напитки',
     'Десерты',
     'Закуски',
-
   ];
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-
       backgroundColor: const Color(0xFF0B0B0B),
 
       appBar: AppBar(
-
         backgroundColor: Colors.black,
 
         title: const Text(
-
           'Управление меню',
-
           style: TextStyle(
             color: Color(0xFFD4AF37),
           ),
@@ -61,11 +54,9 @@ class _ManageMenuScreenState
       ),
 
       body: Padding(
-
         padding: const EdgeInsets.all(20),
 
         child: Column(
-
           children: [
 
             buildInput(
@@ -91,7 +82,6 @@ class _ManageMenuScreenState
             const SizedBox(height: 20),
 
             DropdownButtonFormField<String>(
-
               value: selectedCategory,
 
               dropdownColor: Colors.black,
@@ -101,10 +91,8 @@ class _ManageMenuScreenState
               ),
 
               decoration: InputDecoration(
-
                 enabledBorder:
                     OutlineInputBorder(
-
                   borderRadius:
                       BorderRadius.circular(20),
 
@@ -119,34 +107,27 @@ class _ManageMenuScreenState
               items: categories.map((item) {
 
                 return DropdownMenuItem(
-
                   value: item,
-
                   child: Text(item),
                 );
 
               }).toList(),
 
               onChanged: (value) {
-
                 setState(() {
                   selectedCategory = value!;
                 });
-
               },
             ),
 
             const SizedBox(height: 40),
 
             SizedBox(
-
               width: double.infinity,
               height: 55,
 
               child: ElevatedButton(
-
                 style: ElevatedButton.styleFrom(
-
                   backgroundColor:
                       const Color(0xFFD4AF37),
                 ),
@@ -154,9 +135,7 @@ class _ManageMenuScreenState
                 onPressed: saveDish,
 
                 child: const Text(
-
                   'ДОБАВИТЬ БЛЮДО',
-
                   style: TextStyle(
                     color: Colors.black,
                     fontWeight:
@@ -165,6 +144,7 @@ class _ManageMenuScreenState
                 ),
               ),
             ),
+
           ],
         ),
       ),
@@ -172,17 +152,12 @@ class _ManageMenuScreenState
   }
 
   Future<void> saveDish() async {
-
     try {
 
       await FirebaseFirestore.instance
-
           .collection('places')
-
           .doc(widget.placeId)
-
           .collection('menu')
-
           .add({
 
         'name':
@@ -208,9 +183,7 @@ class _ManageMenuScreenState
       });
 
       ScaffoldMessenger.of(context)
-
           .showSnackBar(
-
         const SnackBar(
           content: Text(
             'Блюдо добавлено',
@@ -230,19 +203,12 @@ class _ManageMenuScreenState
   }
 
   Widget buildInput(
-
     TextEditingController controller,
-
     String hint, {
-
     int maxLines = 1,
-
   }) {
-
     return TextField(
-
       controller: controller,
-
       maxLines: maxLines,
 
       style: const TextStyle(
@@ -250,7 +216,6 @@ class _ManageMenuScreenState
       ),
 
       decoration: InputDecoration(
-
         hintText: hint,
 
         hintStyle: const TextStyle(
@@ -258,7 +223,6 @@ class _ManageMenuScreenState
         ),
 
         enabledBorder: OutlineInputBorder(
-
           borderRadius:
               BorderRadius.circular(20),
 

@@ -18,8 +18,6 @@ class AddPlaceScreen extends StatefulWidget {
 class _AddPlaceScreenState
     extends State<AddPlaceScreen> {
 
-  /// 🔹 CONTROLLERS
-
   final nameController =
       TextEditingController();
 
@@ -41,38 +39,26 @@ class _AddPlaceScreenState
   final scheduleController =
       TextEditingController();
 
-  /// 🌍 ЛОКАЦИЯ
-
   String selectedLocation = 'Балхаш';
 
   final locations = [
-
     'Балхаш',
     'Торангалык',
     'Чубар-Тюбек',
     'Барковское',
-
   ];
-
-  /// 🍽 CATEGORY
 
   String selectedCategory = 'restaurant';
 
   final categories = [
-
     'restaurant',
     'gastro',
     'coffee',
     'bar',
     'streetfood',
-
   ];
 
-  /// 📸 LOGO
-
   File? logoFile;
-
-  /// 🌱 ECO
 
   double cleanliness = 5;
 
@@ -82,31 +68,20 @@ class _AddPlaceScreenState
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-
       backgroundColor: const Color(0xFF0B0B0B),
-
       appBar: AppBar(
-
         backgroundColor: Colors.black,
-
         title: const Text(
-
           'Добавить заведение',
-
           style: TextStyle(
             color: Color(0xFFD4AF37),
           ),
         ),
       ),
-
       body: SingleChildScrollView(
-
         padding: const EdgeInsets.all(20),
-
         child: Column(
-
           children: [
 
             buildInput(
@@ -159,64 +134,41 @@ class _AddPlaceScreenState
 
             const SizedBox(height: 20),
 
-            /// 🌍 LOCATION
-
             buildDropdown(
-
               value: selectedLocation,
-
               items: locations,
-
               onChanged: (value) {
-
                 setState(() {
                   selectedLocation = value!;
                 });
-
               },
             ),
 
             const SizedBox(height: 20),
 
-            /// 🍽 CATEGORY
-
             buildDropdown(
-
               value: selectedCategory,
-
               items: categories,
-
               onChanged: (value) {
-
                 setState(() {
                   selectedCategory = value!;
                 });
-
               },
             ),
 
             const SizedBox(height: 30),
 
-            /// 📸 LOGO
-
             SizedBox(
-
               width: double.infinity,
               height: 55,
-
               child: ElevatedButton(
-
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
                       const Color(0xFFD4AF37),
                 ),
-
                 onPressed: pickLogo,
-
                 child: const Text(
-
                   'ЗАГРУЗИТЬ ЛОГО',
-
                   style: TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -228,36 +180,26 @@ class _AddPlaceScreenState
             const SizedBox(height: 20),
 
             if (logoFile != null)
-
               ClipRRect(
-
                 borderRadius:
                     BorderRadius.circular(20),
-
                 child: Image.file(
-
                   logoFile!,
-
                   height: 180,
                   width: double.infinity,
-
                   fit: BoxFit.cover,
                 ),
               ),
 
             const SizedBox(height: 30),
 
-            /// 🌱 ECO
-
             ecoSlider(
               'Чистота',
               cleanliness,
               (value) {
-
                 setState(() {
                   cleanliness = value;
                 });
-
               },
             ),
 
@@ -265,12 +207,10 @@ class _AddPlaceScreenState
               'Локальные продукты',
               localProducts.toDouble(),
               (value) {
-
                 setState(() {
                   localProducts =
                       value.toInt();
                 });
-
               },
             ),
 
@@ -278,35 +218,26 @@ class _AddPlaceScreenState
               'Без пластика',
               noPlastic.toDouble(),
               (value) {
-
                 setState(() {
                   noPlastic =
                       value.toInt();
                 });
-
               },
             ),
 
             const SizedBox(height: 40),
 
             SizedBox(
-
               width: double.infinity,
               height: 55,
-
               child: ElevatedButton(
-
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
                       const Color(0xFFD4AF37),
                 ),
-
                 onPressed: savePlace,
-
                 child: const Text(
-
                   'СОЗДАТЬ ЗАВЕДЕНИЕ',
-
                   style: TextStyle(
                     color: Colors.black,
                     fontWeight: FontWeight.bold,
@@ -323,14 +254,10 @@ class _AddPlaceScreenState
     );
   }
 
-  /// 🔥 SAVE PLACE
-
   Future<void> savePlace() async {
-
     try {
 
       final ecoScore = double.parse(
-
         (
           (
             cleanliness +
@@ -340,10 +267,7 @@ class _AddPlaceScreenState
         ).toStringAsFixed(1),
       );
 
-      /// 🔹 document id
-
       final placeId =
-
           nameController.text
               .trim()
               .toLowerCase()
@@ -355,14 +279,11 @@ class _AddPlaceScreenState
                 '',
               );
 
-      /// 🔹 LOGO URL
-
       String logoUrl = '';
 
       if (logoFile != null) {
 
         final storageRef =
-
             FirebaseStorage.instance
                 .ref()
                 .child(
@@ -377,14 +298,9 @@ class _AddPlaceScreenState
             await storageRef.getDownloadURL();
       }
 
-      /// 🔥 FIRESTORE
-
       await FirebaseFirestore.instance
-
           .collection('places')
-
           .doc(placeId)
-
           .set({
 
         'name':
@@ -446,11 +362,8 @@ class _AddPlaceScreenState
       if (!mounted) return;
 
       ScaffoldMessenger.of(context)
-
           .showSnackBar(
-
         const SnackBar(
-
           content: Text(
             'Заведение создано',
           ),
@@ -458,11 +371,8 @@ class _AddPlaceScreenState
       );
 
       Navigator.push(
-
         context,
-
         MaterialPageRoute(
-
           builder: (_) => ManageMenuScreen(
             placeId: placeId,
           ),
@@ -476,10 +386,7 @@ class _AddPlaceScreenState
     }
   }
 
-  /// 📸 PICK LOGO
-
   Future<void> pickLogo() async {
-
     final picker = ImagePicker();
 
     final picked = await picker.pickImage(
@@ -487,50 +394,31 @@ class _AddPlaceScreenState
     );
 
     if (picked != null) {
-
       setState(() {
-
         logoFile = File(picked.path);
-
       });
     }
   }
 
-  /// 🔹 INPUT
-
   Widget buildInput({
-
     required TextEditingController controller,
-
     required String hint,
-
     int maxLines = 1,
-
   }) {
-
     return TextField(
-
       controller: controller,
-
       maxLines: maxLines,
-
       style: const TextStyle(
         color: Colors.white,
       ),
-
       decoration: InputDecoration(
-
         hintText: hint,
-
         hintStyle: const TextStyle(
           color: Colors.white54,
         ),
-
         enabledBorder: OutlineInputBorder(
-
           borderRadius:
               BorderRadius.circular(20),
-
           borderSide: const BorderSide(
             color: Color(0xFFD4AF37),
           ),
@@ -539,96 +427,60 @@ class _AddPlaceScreenState
     );
   }
 
-  /// 🔹 DROPDOWN
-
   Widget buildDropdown({
-
     required String value,
-
     required List<String> items,
-
     required Function(String?) onChanged,
-
   }) {
-
     return DropdownButtonFormField<String>(
-
       value: value,
-
       dropdownColor: Colors.black,
-
       style: const TextStyle(
         color: Colors.white,
       ),
-
       decoration: InputDecoration(
-
         enabledBorder: OutlineInputBorder(
-
           borderRadius:
               BorderRadius.circular(20),
-
           borderSide: const BorderSide(
             color: Color(0xFFD4AF37),
           ),
         ),
       ),
-
       items: items.map((item) {
-
         return DropdownMenuItem(
-
           value: item,
-
           child: Text(item),
         );
-
       }).toList(),
-
       onChanged: onChanged,
     );
   }
 
-  /// 🌱 ECO SLIDER
-
   Widget ecoSlider(
-
     String title,
-
     double value,
-
     Function(double) onChanged,
-
   ) {
-
     return Column(
-
       crossAxisAlignment:
           CrossAxisAlignment.start,
-
       children: [
 
         Text(
-
           '$title: ${value.toInt()}',
-
           style: const TextStyle(
             color: Colors.white,
           ),
         ),
 
         Slider(
-
           value: value,
-
           min: 1,
           max: 5,
-
           divisions: 4,
-
           activeColor:
               const Color(0xFFD4AF37),
-
           onChanged: onChanged,
         ),
 

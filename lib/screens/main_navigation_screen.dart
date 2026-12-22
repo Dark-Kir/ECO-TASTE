@@ -7,15 +7,18 @@ class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
 
   @override
-  State<MainNavigationScreen> createState() => _MainNavigationScreenState();
+  State<MainNavigationScreen> createState() =>
+      _MainNavigationScreenState();
 }
 
-class _MainNavigationScreenState extends State<MainNavigationScreen> {
+class _MainNavigationScreenState
+    extends State<MainNavigationScreen> {
+
   int _selectedIndex = 0;
 
-  /// 🔥 ключ для вложенного навигатора
-  final GlobalKey<NavigatorState> _homeNavigatorKey =
-      GlobalKey<NavigatorState>();
+  final GlobalKey<NavigatorState>
+      _homeNavigatorKey =
+          GlobalKey<NavigatorState>();
 
   late final List<Widget> _screens;
 
@@ -24,26 +27,28 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     super.initState();
 
     _screens = [
-      /// 🔥 Вкладка "Главная" с отдельным стеком навигации
+
       Navigator(
         key: _homeNavigatorKey,
+
         onGenerateRoute: (settings) {
           return MaterialPageRoute(
-            builder: (_) => const HomeContentScreen(),
+            builder: (_) =>
+                const HomeContentScreen(),
           );
         },
       ),
 
-      /// Вкладка "Профиль"
       const ProfileScreen(),
+
     ];
   }
 
-  /// 🔥 обработка нажатия на нижнее меню
   void _onTap(int index) {
+
     if (index == 0) {
-      /// 👉 если нажали "Главная" — сбрасываем стек
-      _homeNavigatorKey.currentState?.popUntil((route) => route.isFirst);
+      _homeNavigatorKey.currentState
+          ?.popUntil((route) => route.isFirst);
     }
 
     setState(() {
@@ -51,19 +56,23 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     });
   }
 
-  /// 🔥 обработка кнопки "назад"
   Future<bool> _onWillPop() async {
-    if (_selectedIndex == 0) {
-      final navigator = _homeNavigatorKey.currentState;
 
-      /// если внутри есть куда вернуться — возвращаемся
-      if (navigator != null && navigator.canPop()) {
+    if (_selectedIndex == 0) {
+
+      final navigator =
+          _homeNavigatorKey.currentState;
+
+      if (
+        navigator != null &&
+        navigator.canPop()
+      ) {
         navigator.pop();
+
         return false;
       }
     }
 
-    /// иначе — разрешаем закрытие приложения
     return true;
   }
 
@@ -73,7 +82,8 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       onWillPop: _onWillPop,
 
       child: Scaffold(
-        backgroundColor: const Color(0xFFF5EBDD),
+        backgroundColor:
+            const Color(0xFFF5EBDD),
 
         body: IndexedStack(
           index: _selectedIndex,
@@ -82,22 +92,29 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
 
         bottomNavigationBar: NavigationBar(
           backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFFD4AF37).withOpacity(0.2),
+
+          indicatorColor:
+              const Color(0xFFD4AF37)
+                  .withOpacity(0.2),
 
           selectedIndex: _selectedIndex,
+
           onDestinationSelected: _onTap,
 
           destinations: const [
+
             NavigationDestination(
               icon: Icon(Icons.home_outlined),
               selectedIcon: Icon(Icons.home),
               label: 'Главная',
             ),
+
             NavigationDestination(
               icon: Icon(Icons.person_outline),
               selectedIcon: Icon(Icons.person),
               label: 'Профиль',
             ),
+
           ],
         ),
       ),

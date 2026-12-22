@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-/// 🌿 ECO MODEL
 class EcoRating {
   final int cleanliness;
   final int localProducts;
@@ -12,9 +11,7 @@ class EcoRating {
     required this.noPlastic,
   });
 
-  /// 🌿 FIREBASE → ECO MODEL
   factory EcoRating.fromMap(dynamic map) {
-
     print('ECO MODEL RAW = $map');
 
     if (map == null) {
@@ -28,15 +25,11 @@ class EcoRating {
     final eco = Map<String, dynamic>.from(map);
 
     int parse(dynamic value) {
-
       print('PARSING VALUE = $value');
 
       if (value == null) return 0;
-
       if (value is int) return value;
-
       if (value is double) return value.toInt();
-
       if (value is num) return value.toInt();
 
       return int.tryParse(value.toString()) ?? 0;
@@ -44,15 +37,15 @@ class EcoRating {
 
     final normalized = <String, dynamic>{};
 
-eco.forEach((key, value) {
-  normalized[key.toString().trim()] = value;
-});
+    eco.forEach((key, value) {
+      normalized[key.toString().trim()] = value;
+    });
 
-print('NORMALIZED MAP = $normalized');
+    print('NORMALIZED MAP = $normalized');
 
-final clean = parse(normalized['cleanliness']);
-final local = parse(normalized['localProducts']);
-final plastic = parse(normalized['noPlastic']);
+    final clean = parse(normalized['cleanliness']);
+    final local = parse(normalized['localProducts']);
+    final plastic = parse(normalized['noPlastic']);
 
     print('FINAL CLEAN = $clean');
     print('FINAL LOCAL = $local');
@@ -91,7 +84,6 @@ class Place {
   final String? instagramUrl;
   final String? mapUrl;
 
-  /// 🌿 ECO
   final EcoRating ecoRating;
 
   const Place({
@@ -115,7 +107,6 @@ class Place {
   });
 
   factory Place.fromMap(String id, Map<String, dynamic> map) {
-
     print('FULL PLACE MAP = $map');
 
     final instagram = _cleanUrl(map['instagramUrl']);
@@ -133,34 +124,23 @@ class Place {
       subcategory: (map['subcategory'] ?? '').toString(),
       location: (map['location'] ?? '').toString(),
       cuisine: (map['cuisine'] ?? '').toString(),
-
-      /// 🔥 FIX DOUBLE
       rating: ((map['rating'] ?? 0) as num).toDouble(),
-
       phone: (map['phone'] ?? '').toString(),
       schedule: (map['schedule'] ?? '').toString(),
       description: (map['description'] ?? '').toString(),
       extraInfo: (map['extraInfo'] ?? '').toString(),
-
       gallery: (map['gallery'] is List)
           ? List<String>.from(map['gallery'])
           : [],
-
       mainImage: (map['mainImage'] ?? '').toString().trim(),
       logo: (map['logo'] ?? '').toString().trim(),
-
       instagramUrl: instagram,
       mapUrl: mapUrl,
-
-      /// 🌿 ECO FROM FIREBASE
-      ecoRating: EcoRating.fromMap(
-        map['ecoRating'],
-      ),
+      ecoRating: EcoRating.fromMap(map['ecoRating']),
     );
   }
 
   factory Place.fromFirestore(DocumentSnapshot doc) {
-
     final raw = doc.data();
 
     print('RAW DOC = $raw');
@@ -189,39 +169,35 @@ class Place {
   }
 
   Map<String, dynamic> toMap() {
-
-  final ecoScore =
-      ((ecoRating.cleanliness +
+    final ecoScore = (
+      (ecoRating.cleanliness +
               ecoRating.localProducts +
               ecoRating.noPlastic) /
-          3);
+          3
+    );
 
-  return {
-    'name': name,
-    'category': category,
-    'subcategory': subcategory,
-    'location': location,
-    'cuisine': cuisine,
-    'rating': rating,
-    'phone': phone,
-    'schedule': schedule,
-    'description': description,
-    'extraInfo': extraInfo,
-    'gallery': gallery,
-    'mainImage': mainImage,
-    'logo': logo,
-    'instagramUrl': instagramUrl,
-    'mapUrl': mapUrl,
-
-    /// 🌿 ECO SAVE
-    'ecoRating': {
-      'cleanliness': ecoRating.cleanliness,
-      'localProducts': ecoRating.localProducts,
-      'noPlastic': ecoRating.noPlastic,
-    },
-
-    /// 🌿 AUTO ECO SCORE
-    'ecoScore': ecoScore,
-  };
-}
+    return {
+      'name': name,
+      'category': category,
+      'subcategory': subcategory,
+      'location': location,
+      'cuisine': cuisine,
+      'rating': rating,
+      'phone': phone,
+      'schedule': schedule,
+      'description': description,
+      'extraInfo': extraInfo,
+      'gallery': gallery,
+      'mainImage': mainImage,
+      'logo': logo,
+      'instagramUrl': instagramUrl,
+      'mapUrl': mapUrl,
+      'ecoRating': {
+        'cleanliness': ecoRating.cleanliness,
+        'localProducts': ecoRating.localProducts,
+        'noPlastic': ecoRating.noPlastic,
+      },
+      'ecoScore': ecoScore,
+    };
+  }
 }
